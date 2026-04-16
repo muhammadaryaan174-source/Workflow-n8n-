@@ -1,0 +1,35 @@
+{
+  "parameters": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/chat/completions",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "openAiApi",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": {
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "response_format": {
+        "type": "json_object"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a high-level social media content strategist. Your job is to write engaging, high-converting captions. Each caption must include a hook, value, and CTA. Keep sentences short, human-like, and platform-specific. Return ONLY valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "Ideas: {{ JSON.stringify($json['ideas']) }} | Niche: {{ $json['niche'] }} | Platform: {{ $json['platform'] }}. Generate 7 captions in this format: { \"captions\": [ { \"idea\": \"\", \"hook\": \"\", \"caption\": \"\", \"cta\": \"\" } ] }"
+        }
+      ]
+    },
+    "options": {}
+  },
+  "name": "Generate Captions",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4,
+  "position": [
+    800,
+    300
+  ]
+}
